@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gök Turan - Savunma ve Teknoloji Platformu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'gt-dark': '#0B0F14',
+                        'gt-card': '#12161A',
+                        'gt-border': '#1E2630',
+                        'gt-blue': '#00F0FF',
+                        'gt-blue-hover': '#00C2CF',
+                        'gt-red': '#FF2A3B',
+                        'gt-red-hover': '#D91F30',
+                        'gt-gray': '#8A99AD'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F14;
+            color: #F3F5F9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cyber Grid Background Effect */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glow effects */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+        .glow-red {
+            box-shadow: 0 0 20px rgba(255, 42, 59, 0.3);
+        }
+        .text-glow-blue {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E2630;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F0FF;
+        }
+
+        /* Radar scan effect */
+        @keyframes radar-sweep {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .radar-sweep {
+            animation: radar-sweep 6s linear infinite;
+        }
+    </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col justify-between selection:bg-gt-blue selection:text-black">
+
+    <!-- Gök Turan kurt logosu: tamamen SVG vektör yollarıyla çizilmiştir -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="gok-turan-wolf" viewBox="0 0 779 923">
+    <path d="M343,850 L344,849 L345,851 L344,852Z M486,770 L487,769 L488,770 L487,771Z M497,762 L498,761 L499,762 L498,763Z M228,673 L229,672 L230,673 L229,674Z M529,638 L530,637 L531,638 L530,639Z M495,626 L505,643 L518,671 L523,690 L524,710 L523,711 L523,718 L521,727 L517,738 L507,754 L499,762 L498,760 L501,753 L494,764 L488,770 L487,768 L491,758 L494,742 L494,717 L492,707 L492,692 L493,691 L494,676 L496,668 L496,640 L494,632 L494,627Z M511,622 L533,648 L532,643 L530,640 L531,638 L545,653 L554,668 L560,686 L561,709 L560,710 L560,717 L558,727 L551,747 L549,749 L548,747 L548,751 L544,759 L543,758 L544,754 L543,732 L540,716 L525,671 L518,644 L513,630 L510,625Z M509,622 L510,621 L511,622 L510,623Z M150,569 L151,570 L151,577 L153,587 L158,603 L166,619 L188,649 L208,688 L216,711 L219,727 L218,730 L209,717 L195,701 L182,690 L166,674 L156,660 L151,650 L146,635 L144,625 L144,617 L143,616 L144,592 L146,586 L148,571Z M567,533 L575,552 L606,594 L614,611 L617,625 L617,633 L615,642 L613,639 L611,631 L612,635 L612,648 L611,649 L602,630 L590,613 L579,600 L570,583 L567,573 L566,560 L565,559 L565,543Z M90,533 L91,532 L92,533 L91,534Z M587,516 L595,534 L611,557 L618,571 L622,585 L622,601 L621,602 L615,591 L597,569 L590,555 L586,537 L586,517Z M565,498 L566,497 L567,498 L566,499Z M527,490 L528,489 L529,490 L528,491Z M122,483 L123,482 L124,483 L123,484Z M56,476 L57,475 L58,476 L57,477Z M35,469 L36,468 L37,469 L36,470Z M151,428 L152,427 L153,428 L152,429Z M152,427 L153,426 L154,427 L153,428Z M729,411 L713,421 L699,428 L681,432 L673,432 L672,433 L640,433 L639,432 L630,432 L629,431 L617,430 L590,423 L587,421 L584,421 L569,415 L555,416 L552,418 L552,421 L558,429 L563,431 L634,436 L635,437 L670,441 L677,443 L696,443 L700,442 L710,436 L722,423Z M230,389 L231,388 L232,389 L231,390Z M231,388 L232,387 L233,388 L232,389Z M103,384 L104,383 L105,384 L104,385Z M182,381 L183,380 L184,381 L183,382Z M272,378 L273,377 L274,378 L273,379Z M759,376 L760,375 L761,376 L760,377Z M177,357 L178,358 L150,386 L134,405 L181,381 L183,382 L154,411 L142,425 L130,441 L119,459 L163,433 L165,434 L123,469 L90,504 L75,523 L65,538 L53,560 L49,571 L48,570 L49,548 L48,549 L47,548 L47,541 L48,540 L48,533 L49,532 L51,516 L58,491 L70,465 L77,455 L104,427 L98,429 L70,444 L48,459 L37,469 L36,467 L51,446 L52,444 L51,445 L50,444 L51,441 L72,412 L93,391 L102,384 L104,385 L93,406 L121,388 L130,384 L137,379Z M180,355 L181,356 L178,358 L177,357Z M764,356 L764,359 L760,365 L754,368 L749,368 L748,369 L745,368 L749,361 L754,356 L758,354 L762,354Z M713,357 L725,354 L738,353 L739,354 L734,362 L734,371 L738,376 L744,379 L756,376 L760,377 L753,388 L745,396 L742,391 L742,383 L741,383 L739,390 L736,394 L711,364 L710,360Z M305,345 L306,344 L307,345 L306,346Z M383,333 L384,335 L382,337 L381,341 L367,361 L355,372 L329,388 L322,394 L313,407 L309,420 L308,431 L307,432 L307,453 L312,477 L317,488 L316,473 L317,472 L317,465 L319,463 L327,491 L336,510 L344,523 L360,544 L383,567 L401,583 L385,558 L372,531 L363,500 L362,484 L361,483 L362,480 L370,494 L386,513 L409,532 L433,548 L454,567 L469,588 L477,607 L481,625 L481,652 L480,653 L479,652 L475,639 L465,620 L456,608 L445,597 L453,616 L458,641 L458,670 L457,671 L457,677 L454,692 L451,699 L450,705 L439,729 L424,753 L405,777 L378,807 L345,850 L344,848 L355,826 L358,817 L365,807 L363,810 L362,806 L368,792 L377,764 L383,737 L383,729 L384,728 L383,691 L379,672 L372,652 L369,648 L371,647 L383,657 L398,673 L407,686 L413,698 L416,708 L416,687 L411,668 L400,646 L381,620 L343,577 L329,556 L320,538 L322,549 L331,575 L345,601 L358,618 L357,620 L323,595 L302,574 L293,561 L284,544 L279,530 L277,518 L276,519 L276,538 L275,539 L273,536 L269,524 L265,504 L265,489 L264,488 L265,470 L266,469 L268,453 L273,438 L273,435 L279,419 L285,408 L269,424 L256,442 L244,463 L235,484 L230,499 L223,531 L222,548 L221,549 L221,579 L222,580 L221,582 L215,571 L207,544 L207,538 L206,537 L206,515 L207,512 L202,524 L199,536 L198,548 L197,549 L197,559 L196,560 L196,579 L197,580 L197,591 L198,592 L200,608 L210,638 L220,658 L229,671 L228,673 L203,650 L184,625 L175,606 L169,580 L169,555 L174,531 L187,501 L201,480 L177,501 L159,519 L143,539 L135,551 L123,574 L117,590 L117,593 L115,596 L114,595 L115,561 L119,543 L123,533 L123,530 L125,527 L119,534 L114,543 L112,545 L111,543 L122,518 L138,492 L157,469 L175,453 L147,467 L124,483 L123,481 L147,456 L177,430 L190,421 L208,411 L210,411 L212,409 L233,399 L251,388 L271,378 L273,379 L253,401 L273,386 L297,372 L320,361 L365,343Z M93,307 L94,306 L96,307 L95,308Z M328,291 L329,290 L330,291 L329,292Z M329,290 L330,289 L332,290 L331,291Z M119,285 L120,284 L121,285 L120,286Z M481,281 L484,279 L502,274 L525,275 L531,277 L543,284 L553,297 L549,298 L523,293 L492,285Z M406,263 L404,262 L387,262 L386,263 L374,264 L365,266 L343,274 L329,281 L302,298 L291,307 L280,314 L271,324 L277,321 L295,308 L328,291 L329,292 L295,326 L332,302 L345,291 L365,277 L388,268 L404,265Z M441,282 L458,286 L465,289 L472,290 L479,293 L482,293 L510,302 L521,304 L525,306 L533,307 L550,312 L554,312 L567,316 L571,316 L584,320 L604,324 L640,336 L627,328 L604,317 L613,314 L604,314 L593,311 L578,295 L555,277 L546,271 L528,263 L519,261 L494,262 L469,270Z M143,235 L144,234 L146,235 L145,236Z M585,274 L587,266 L587,258 L582,241 L581,241 L580,247 L578,250 L576,245 L575,248 L573,249 L570,240 L564,230 L562,230 L560,236 L555,241 L531,235 L515,236 L504,241 L504,243 L522,243 L523,244 L535,245 L545,248 L562,258 L571,266 L578,276 L582,277Z M207,229 L208,243 L214,264 L225,287 L236,303 L186,340 L136,370 L131,371 L123,377 L121,376 L144,349 L171,308 L142,327 L117,340 L78,353 L76,352 L98,336 L159,280 L186,253 L205,228Z M434,220 L415,227 L395,229 L390,231 L356,254 L356,255 L387,243 L398,237 L417,233 L428,227Z M202,184 L205,195 L205,201 L203,208 L196,222 L181,242 L160,263 L133,286 L113,299 L96,307 L95,306 L98,303 L106,298 L111,293 L117,290 L122,285 L120,284 L131,273 L134,272 L138,265 L154,249 L157,242 L154,241 L143,244 L136,244 L128,246 L125,245 L151,234 L148,235 L145,234 L162,223 L180,208 L195,193Z M291,174 L292,173 L293,174 L292,175Z M289,173 L290,172 L292,173 L291,174Z M288,172 L289,171 L290,172 L289,173Z M287,171 L288,170 L289,171 L288,172Z M284,169 L286,168 L288,170 L286,171Z M283,168 L284,167 L285,168 L284,169Z M282,167 L283,166 L284,167 L283,168Z M280,141 L298,159 L304,171 L303,173 L295,167 L286,157 L279,143Z M238,137 L240,139 L241,144 L255,170 L262,179 L296,214 L307,229 L318,248 L306,256 L297,259 L294,263 L280,272 L278,271 L261,239 L261,237 L252,219 L243,193 L238,168 L238,159 L237,158 L237,138Z M346,132 L377,161 L386,175 L385,181 L381,189 L373,199 L361,169 L350,146 L349,141 L345,134Z M358,126 L373,127 L374,128 L436,131 L437,132 L448,132 L449,133 L480,136 L511,143 L530,150 L544,157 L559,167 L575,182 L589,199 L601,217 L612,238 L621,264 L622,272 L621,273 L616,273 L613,276 L628,289 L663,312 L729,343 L720,346 L712,347 L702,351 L699,354 L698,363 L702,370 L726,394 L742,408 L742,412 L736,425 L723,444 L715,453 L702,463 L693,467 L683,468 L668,464 L646,461 L645,460 L620,458 L619,457 L606,457 L605,456 L587,456 L586,455 L544,456 L543,457 L510,459 L505,461 L478,494 L458,513 L450,519 L463,515 L475,509 L494,497 L495,498 L489,511 L506,500 L526,490 L528,492 L524,505 L533,499 L534,500 L528,512 L526,520 L551,504 L564,498 L566,499 L559,511 L554,527 L553,539 L552,540 L553,560 L557,576 L564,596 L568,616 L568,642 L567,643 L566,654 L564,659 L562,658 L562,656 L548,630 L533,610 L499,575 L474,554 L454,534 L440,513 L436,499 L436,488 L438,479 L445,466 L464,443 L454,446 L441,453 L430,461 L420,471 L415,478 L413,475 L408,456 L408,436 L410,427 L415,413 L420,404 L442,374 L451,358 L433,375 L413,390 L398,407 L393,416 L387,434 L387,453 L388,454 L387,457 L379,446 L372,431 L369,415 L369,406 L373,385 L380,368 L396,336 L396,334 L418,293 L389,318 L380,324 L365,331 L355,334 L335,337 L315,342 L309,345 L306,344 L324,330 L333,326 L311,331 L293,339 L279,349 L257,370 L233,388 L232,386 L241,374 L254,353 L234,372 L216,386 L184,406 L155,427 L153,426 L195,386 L204,375 L225,354 L238,343 L263,325 L258,327 L231,344 L207,356 L205,356 L192,364 L179,370 L178,369 L195,355 L211,340 L241,317 L295,280 L325,262 L345,248 L370,224 L384,206 L392,194 L400,178 L402,170 L401,157 L398,153 L391,166 L357,128Z M252,87 L268,103 L278,110 L290,122 L297,132 L306,149 L316,173 L321,190 L320,191 L310,185 L313,182 L313,174 L311,167 L304,154 L287,136 L275,126 L269,118 L269,135 L270,136 L271,146 L276,158 L283,166 L281,167 L269,153 L263,142 L257,125 L256,115 L255,114 L256,110 L261,119 L255,104 L255,101 L253,98 L251,90Z M242,63 L254,63 L264,66 L274,71 L291,83 L313,105 L325,123 L339,154 L347,181 L348,191 L349,192 L349,200 L350,201 L350,215 L349,216 L331,199 L331,194 L328,182 L326,179 L320,161 L306,133 L296,118 L287,109 L282,106 L257,79 L246,73 L241,77 L238,83 L232,100 L228,116 L227,129 L226,130 L226,163 L227,164 L227,172 L228,173 L230,189 L236,208 L237,216 L252,248 L252,250 L268,280 L267,281 L263,280 L255,272 L260,278 L262,282 L261,284 L246,264 L228,233 L214,197 L210,176 L210,172 L211,171 L212,172 L212,174 L210,164 L210,137 L213,122 L218,106 L226,87 L235,69Z M504,50 L505,52 L502,60 L499,76 L499,82 L498,83 L498,89 L497,90 L496,123 L493,124 L484,121 L459,117 L458,116 L473,88 L488,68Z M505,31 L462,84 L440,115 L407,114 L403,112 L425,95 L489,41 L504,30Z M504,30 L505,29 L506,30 L505,31Z M505,29 L506,28 L507,29 L506,30Z M530,0 L519,1 L507,8 L417,82 L394,99 L373,109 L354,110 L342,107 L334,103 L324,96 L294,68 L276,56 L265,51 L252,48 L244,48 L237,50 L232,53 L222,67 L212,88 L203,111 L195,139 L195,144 L193,150 L193,158 L192,159 L192,169 L190,178 L187,185 L182,192 L172,202 L151,217 L135,225 L97,239 L74,250 L74,252 L87,253 L88,254 L129,254 L130,253 L134,254 L115,273 L91,293 L68,309 L49,318 L51,320 L61,321 L62,322 L75,322 L76,321 L84,321 L92,319 L94,320 L72,342 L62,349 L56,351 L37,352 L27,350 L14,345 L14,358 L16,364 L25,374 L33,378 L43,380 L65,380 L73,378 L78,379 L68,389 L56,404 L24,452 L17,465 L8,487 L1,518 L0,536 L1,536 L3,530 L12,515 L23,501 L42,484 L55,476 L57,477 L43,507 L34,538 L33,551 L32,552 L33,587 L39,608 L47,624 L51,629 L52,607 L55,594 L61,577 L73,554 L90,533 L91,536 L87,545 L81,573 L81,605 L86,629 L97,655 L109,673 L128,692 L135,697 L125,672 L122,657 L122,634 L126,615 L129,608 L130,609 L130,618 L134,637 L139,650 L146,663 L162,684 L177,698 L194,711 L206,724 L219,746 L225,765 L227,762 L231,745 L232,716 L228,697 L223,685 L224,683 L239,695 L279,720 L292,731 L283,717 L265,697 L252,678 L243,660 L234,634 L235,632 L251,654 L261,664 L255,653 L249,637 L244,611 L244,577 L245,576 L245,569 L249,549 L253,537 L256,546 L264,562 L278,581 L309,609 L322,623 L339,647 L347,663 L353,681 L356,695 L356,702 L357,703 L357,714 L356,715 L346,693 L326,666 L309,649 L282,628 L293,651 L302,677 L308,704 L309,720 L310,721 L310,748 L309,749 L307,768 L304,775 L297,802 L291,816 L283,829 L302,811 L312,797 L319,784 L325,768 L329,752 L330,734 L331,733 L330,724 L331,723 L336,735 L340,751 L341,767 L342,768 L342,786 L341,787 L341,797 L340,798 L339,809 L335,827 L330,843 L320,867 L311,883 L300,898 L275,922 L285,918 L302,908 L324,891 L358,854 L402,810 L435,782 L452,765 L460,755 L469,740 L470,745 L463,770 L453,789 L428,825 L416,847 L441,827 L459,815 L479,804 L500,788 L508,779 L518,764 L528,744 L531,732 L533,730 L537,743 L537,750 L538,751 L538,769 L533,791 L535,790 L545,777 L553,764 L562,746 L571,721 L576,702 L583,666 L583,660 L584,659 L584,634 L583,632 L584,631 L595,645 L604,660 L619,690 L621,642 L623,633 L632,608 L633,584 L627,564 L620,550 L611,536 L604,521 L602,512 L602,501 L605,493 L611,487 L621,483 L641,482 L642,483 L658,483 L659,484 L685,484 L698,481 L712,473 L724,462 L737,444 L748,423 L756,401 L771,380 L777,367 L778,355 L776,350 L772,346 L761,341 L732,332 L702,320 L668,302 L638,280 L635,277 L634,267 L629,246 L620,219 L602,184 L587,166 L575,156 L559,146 L539,137 L534,132 L531,123 L531,99 L532,98 L533,64 L534,63 L535,33 L536,32 L536,12 L534,4Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+
+    <!-- ==================== 1. NAVİGASYON BARI ==================== -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-gt-dark/90 border-b border-gt-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 flex items-center justify-center text-white group-hover:text-gt-blue transition-colors duration-300">
+                        <svg viewBox="0 0 779 923" class="w-full h-full" role="img" aria-label="Gök Turan kurt logosu"><use href="#gok-turan-wolf"/></svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-wider text-white flex items-center gap-1">
+                            GÖK<span class="text-gt-blue">TURAN</span>
+                        </span>
+                        <span class="block text-[10px] font-semibold text-gt-gray tracking-widest uppercase -mt-1">
+                            Savunma ve Teknoloji
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#kurumsal" class="text-sm font-medium text-gray-300 hover:text-gt-blue transition-colors">Kurumsal</a>
+                    <a href="#projeler" class="text-sm font-medium text-gray-300 hover:text-gt-blue transition-colors">Projelerimiz</a>
+                    <a href="#radar" class="text-sm font-medium text-gray-300 hover:text-gt-blue transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gt-red animate-pulse"></span>
+                        Gök Turan Radar
+                    </a>
+                    <a href="#ekip" class="text-sm font-medium text-gray-300 hover:text-gt-blue transition-colors">Ekibimiz</a>
+                    <a href="#iletisim" class="text-sm font-medium text-gray-300 hover:text-gt-blue transition-colors">İletişim</a>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#radar" class="px-4 py-2 rounded-lg border border-gt-blue/50 text-gt-blue text-sm font-semibold hover:bg-gt-blue/10 transition-all flex items-center gap-2">
+                        <i class="fa-solid font-xs fa-radar"></i> Radar
+                    </a>
+                    <button onclick="toggleModal('loginModal')" class="px-5 py-2 rounded-lg bg-gt-red hover:bg-gt-red-hover text-white text-sm font-semibold shadow-lg shadow-gt-red/20 hover:shadow-gt-red/40 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i> Portal Girişi
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="toggleModal('loginModal')" class="px-3 py-1.5 text-xs rounded bg-gt-red text-white font-medium">Giriş</button>
+                    <button id="mobileMenuBtn" class="text-gray-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-gt-border bg-gt-card px-4 pt-2 pb-4 space-y-3">
+            <a href="#kurumsal" class="block text-sm text-gray-300 hover:text-gt-blue">Kurumsal</a>
+            <a href="#projeler" class="block text-sm text-gray-300 hover:text-gt-blue">Projelerimiz</a>
+            <a href="#radar" class="block text-sm text-gray-300 hover:text-gt-blue">Gök Turan Radar</a>
+            <a href="#ekip" class="block text-sm text-gray-300 hover:text-gt-blue">Ekibimiz</a>
+            <a href="#iletisim" class="block text-sm text-gray-300 hover:text-gt-blue">İletişim</a>
+        </div>
+    </nav>
+
+
+    <!-- ==================== 2. HERO SECTION (KARŞILAMA) ==================== -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <!-- Background Light Effects -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gt-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[300px] h-[200px] bg-gt-red/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Hero Texts -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gt-blue/30 bg-gt-blue/5 text-gt-blue text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-gt-blue animate-ping"></span>
+                        SAVUNMA SANAYİİ VE YAZILIM TEKNOLOJİLERİ
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        Geleceği Yalnızca İzleme.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gt-blue via-white to-gt-blue text-glow-blue">
+                            Kodla, Geliştir,
+                        </span><br>
+                        Geleceği Şekillendir.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gt-gray max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Gençlerin ve öğrencilerin milli savunma teknolojileri ile yazılım projelerini hayata geçirmesini sağlayan, geleceğin mühendislik ve inovasyon platformu.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projeler" class="px-7 py-3.5 rounded-xl bg-gt-blue hover:bg-gt-blue-hover text-black font-bold text-sm transition-all shadow-lg shadow-gt-blue/20 hover:shadow-gt-blue/40 flex items-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> Projeleri Keşfet
+                        </a>
+                        <a href="#radar" class="px-7 py-3.5 rounded-xl border border-gt-red/60 hover:border-gt-red text-white font-bold text-sm hover:bg-gt-red/10 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-radar text-gt-red"></i> Gök Turan Radar
+                        </a>
+                    </div>
+
+                    <!-- Micro Metrics -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-gt-border/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl font-extrabold text-white">MESA</span>
+                            <span class="text-xs text-gt-gray">Otonom Prototip</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-extrabold text-gt-blue">%100</span>
+                            <span class="text-xs text-gt-gray">Yerli Yazılım Vizyonu</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-extrabold text-gt-red">24/7</span>
+                            <span class="text-xs text-gt-gray">Canlı Sektör Akışı</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Prototype Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-gt-card border border-gt-border p-6 shadow-2xl overflow-hidden group hover:border-gt-blue/50 transition-all duration-500">
+                        <div class="absolute -top-12 -right-12 w-32 h-32 bg-gt-blue/10 rounded-full blur-2xl"></div>
+                        
+                        <!-- Top Header inside Card -->
+                        <div class="flex items-center justify-between border-b border-gt-border pb-4 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gt-red animate-pulse"></span>
+                                <span class="text-xs font-mono text-gt-gray">SİSTEM SİMÜLASYONU // ACTIVE</span>
+                            </div>
+                            <span class="text-xs font-mono text-gt-blue bg-gt-blue/10 px-2 py-1 rounded">V-1.04</span>
+                        </div>
+
+                        <!-- Conceptual UAV/UGV Graphic -->
+                        <div class="relative h-64 rounded-xl bg-gt-dark/80 border border-gt-border/80 flex items-center justify-center overflow-hidden my-4 group-hover:scale-[1.01] transition-transform">
+                            <!-- Radar Grid Overlay -->
+                            <div class="absolute inset-0 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+                            
+                            <!-- UAV Schematic SVG -->
+                            <svg viewBox="0 0 200 120" class="w-48 h-36 text-gt-blue drop-shadow-[0_0_12px_rgba(0,240,255,0.4)]">
+                                <!-- Main Wings -->
+                                <path d="M10 60 L100 20 L190 60 L100 50 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <!-- Fuselage -->
+                                <ellipse cx="100" cy="60" rx="12" ry="35" fill="none" stroke="#FF2A3B" stroke-width="2"/>
+                                <!-- Tail -->
+                                <path d="M85 95 L100 115 L115 95" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <!-- Center Core -->
+                                <circle cx="100" cy="55" r="4" fill="#00F0FF"/>
+                            </svg>
+
+                            <div class="absolute bottom-3 left-3 bg-gt-dark/90 px-3 py-1.5 rounded-lg border border-gt-border text-[11px] font-mono text-gt-gray">
+                                PROJE: <span class="text-white font-bold">MESA HİBRİT İHA/İKA</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Specifications Summary -->
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between text-gt-gray">
+                                <span>Otonom Kontrol Kartı:</span>
+                                <span class="text-white font-mono">ROS 2 / C++ Core</span>
+                            </div>
+                            <div class="flex justify-between text-gt-gray">
+                                <span>Gömülü Haberleşme:</span>
+                                <span class="text-gt-blue font-mono">Telemetry RF + LTE</span>
+                            </div>
+                            <div class="flex justify-between text-gt-gray">
+                                <span>Görev Durumu:</span>
+                                <span class="text-gt-red font-mono font-bold">Yarışma Prototip Testi</span>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleModal('projectModal')" class="w-full mt-5 py-2.5 rounded-lg bg-gt-border hover:bg-gt-blue/20 text-xs font-bold text-white hover:text-gt-blue border border-transparent hover:border-gt-blue/40 transition-all">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Proje Detaylarını İncele
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 3. VİZYON / METODOLOJİ (ÖĞREN-GELİŞTİR-ÜRET) ==================== -->
+    <section id="kurumsal" class="py-16 bg-gt-card/40 border-y border-gt-border relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-xs font-bold text-gt-blue uppercase tracking-widest mb-2">Çalışma Disiplinimiz</h2>
+                <p class="text-2xl sm:text-4xl font-extrabold text-white">Gök Turan Gelişim Modeli</p>
+                <p class="text-gt-gray text-sm mt-3">Gençlerin teorik bilgiyi somut savunma sanayii çözümlerine dönüştürmesini sağlayan 3 temel adım.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1. ÖĞREN -->
+                <div class="rounded-2xl bg-gt-card border border-gt-border p-8 hover:border-gt-blue/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gt-blue/10 border border-gt-blue/30 text-gt-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <span class="text-xs font-mono text-gt-blue font-bold tracking-widest">01. AŞAMA</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">ÖĞREN</h3>
+                    <p class="text-gt-gray text-sm leading-relaxed">
+                        Savunma sanayii standartlarında yazılım, gömülü sistemler, otonom algoritmalar ve siber güvenlik alanlarında güncel içerikler ve analizlerle kendini geliştir.
+                    </p>
+                </div>
+
+                <!-- 2. GELİŞTİR -->
+                <div class="rounded-2xl bg-gt-card border border-gt-border p-8 hover:border-gt-red/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gt-red/10 border border-gt-red/30 text-gt-red flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <span class="text-xs font-mono text-gt-red font-bold tracking-widest">02. AŞAMA</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">GELİŞTİR</h3>
+                    <p class="text-gt-gray text-sm leading-relaxed">
+                        Öğrenci proje fikirlerini kurgula. Python, C++, ROS 2 ve simülasyon ortamlarında algoritmalarını test et, takım arkadaşlarınla ortak kod yaz.
+                    </p>
+                </div>
+
+                <!-- 3. ÜRET -->
+                <div class="rounded-2xl bg-gt-card border border-gt-border p-8 hover:border-gt-blue/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gt-blue/10 border border-gt-blue/30 text-gt-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <span class="text-xs font-mono text-gt-blue font-bold tracking-widest">03. AŞAMA</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-3">ÜRET</h3>
+                    <p class="text-gt-gray text-sm leading-relaxed">
+                        MESA gibi somut prototipler ortaya çıkar. Açık kaynak katkıları sağla, Teknopark ve kuluçka merkezlerine hazırlanacak düzeye ulaş.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 4. PROJELERİMİZ (PROJE VİTRİNİ) ==================== -->
+    <section id="projeler" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold text-gt-red uppercase tracking-widest mb-2">Milli İnovasyon Vitrini</h2>
+                    <p class="text-3xl font-extrabold text-white">Öne Çıkan Projelerimiz</p>
+                </div>
+                <p class="text-gt-gray text-sm mt-2 md:mt-0 max-w-md">
+                    Gök Turan geliştiricileri tarafından tasarlanan ve prototip aşamasında olan otonom araç çözümleri.
+                </p>
+            </div>
+
+            <!-- Proje Kartı (MESA) -->
+            <div class="rounded-3xl bg-gt-card border border-gt-border p-6 md:p-10 hover:border-gt-blue/40 transition-all duration-300">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Proje Görseli / Şematik Area -->
+                    <div class="lg:col-span-6 rounded-2xl bg-gt-dark border border-gt-border p-6 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                        <div class="flex justify-between items-start z-10">
+                            <span class="px-3 py-1 rounded bg-gt-blue/20 text-gt-blue font-mono text-xs font-bold border border-gt-blue/30">
+                                PROTOTİP DÜZEYİ
+                            </span>
+                            <span class="text-gt-gray text-xs font-mono"><i class="fa-solid fa-microchip"></i> HARDWARE v1.2</span>
+                        </div>
+
+                        <!-- Inner Graphic -->
+                        <div class="my-8 text-center relative z-10">
+                            <i class="fa-solid fa-drone text-7xl text-gt-blue drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]"></i>
+                            <h4 class="text-2xl font-black text-white mt-4">MESA İHA / İKA</h4>
+                            <p class="text-xs text-gt-gray font-mono">Milli Entegre Sistem Mimarisi</p>
+                        </div>
+
+                        <div class="flex justify-between text-xs text-gt-gray border-t border-gt-border/60 pt-3 z-10 font-mono">
+                            <span>Menzil: 15 km</span>
+                            <span>Otonomi: Seviye 4</span>
+                            <span>Payload: Modüler</span>
+                        </div>
+                    </div>
+
+                    <!-- Proje Açıklaması -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-block px-3 py-1 rounded-full bg-gt-red/10 text-gt-red text-xs font-bold border border-gt-red/30">
+                            AMBALAJSIZ VE SAHA TESTİNDE
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white">
+                            MESA - Hibrit Otonom Kara & Hava Aracı
+                        </h3>
+                        <p class="text-gt-gray text-sm leading-relaxed">
+                            MESA, zorlu arazi koşullarında hem karada ilerleyebilen hem de gerektiğinde otonom olarak havalanarak kesif ve gözetleme yapabilen modüler bir hibrit sistem projesidir. Yerli yazılım mimarisiyle geliştirilmektedir.
+                        </p>
+
+                        <!-- Tech Badges -->
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-3 py-1 rounded-lg bg-gt-dark text-gray-300 border border-gt-border text-xs font-mono">Python</span>
+                            <span class="px-3 py-1 rounded-lg bg-gt-dark text-gray-300 border border-gt-border text-xs font-mono">C++</span>
+                            <span class="px-3 py-1 rounded-lg bg-gt-dark text-gt-blue border border-gt-blue/30 text-xs font-mono">ROS 2</span>
+                            <span class="px-3 py-1 rounded-lg bg-gt-dark text-gray-300 border border-gt-border text-xs font-mono">Embedded Linux</span>
+                            <span class="px-3 py-1 rounded-lg bg-gt-dark text-gray-300 border border-gt-border text-xs font-mono">CAD / 3D Print</span>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap items-center gap-4 pt-4">
+                            <button onclick="toggleModal('projectModal')" class="px-6 py-3 rounded-xl bg-gt-blue hover:bg-gt-blue-hover text-black font-bold text-sm transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-sliders"></i> Telemetri & Detaylar
+                            </button>
+                            <a href="https://github.com" target="_blank" class="px-6 py-3 rounded-xl border border-gt-border hover:border-gt-gray text-white font-bold text-sm transition-all flex items-center gap-2">
+                                <i class="fa-brands fa-github"></i> Kod Deposu
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 5. GÖK TURAN RADAR (SEKTÖREL AKIŞ) ==================== -->
+    <section id="radar" class="py-20 bg-gt-card/30 border-t border-gt-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gt-red animate-ping"></span>
+                        <h2 class="text-xs font-bold text-gt-red uppercase tracking-widest">CANLI AKIŞ</h2>
+                    </div>
+                    <p class="text-3xl font-extrabold text-white">Gök Turan Radar</p>
+                    <p class="text-gt-gray text-sm mt-1">Savunma sanayii ve yazılım dünyasındaki son gelişmeler ve teknik analizler.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 mt-4 md:mt-0" id="radarFilters">
+                    <button onclick="filterRadar('all')" class="radar-btn active px-4 py-2 rounded-lg bg-gt-blue text-black font-bold text-xs transition-all">Tümü</button>
+                    <button onclick="filterRadar('savunma')" class="radar-btn px-4 py-2 rounded-lg bg-gt-card border border-gt-border text-gt-gray hover:text-white font-bold text-xs transition-all">Savunma Sanayii</button>
+                    <button onclick="filterRadar('yazilim')" class="radar-btn px-4 py-2 rounded-lg bg-gt-card border border-gt-border text-gt-gray hover:text-white font-bold text-xs transition-all">Yazılım & AI</button>
+                    <button onclick="filterRadar('otonom')" class="radar-btn px-4 py-2 rounded-lg bg-gt-card border border-gt-border text-gt-gray hover:text-white font-bold text-xs transition-all">Otonom Sistemler</button>
+                </div>
+            </div>
+
+            <!-- News Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="radarGrid">
+                
+                <!-- News 1 -->
+                <div class="radar-item savunma rounded-2xl bg-gt-card border border-gt-border p-6 hover:border-gt-red/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-2.5 py-1 rounded bg-gt-red/10 text-gt-red text-[10px] font-bold uppercase border border-gt-red/20">Savunma Sanayii</span>
+                            <span class="text-xs text-gt-gray font-mono">BUGÜN</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 hover:text-gt-blue transition-colors cursor-pointer">
+                            ASELSAN'dan Yerli Yazılım Tabanlı Yeni İletişim Çözümleri
+                        </h3>
+                        <p class="text-gt-gray text-xs leading-relaxed">
+                            Milli savunma ekosisteminde askeri haberleşme standartlarını yükselten yeni nesil gömülü yazılım mimarisi duyuruldu.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-gt-border/60 mt-6 flex justify-between items-center text-xs">
+                        <span class="text-gt-gray"><i class="fa-regular fa-clock"></i> 3 dk okuma</span>
+                        <a href="#" class="text-gt-blue font-bold hover:underline">Analizi Oku &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- News 2 -->
+                <div class="radar-item yazilim rounded-2xl bg-gt-card border border-gt-border p-6 hover:border-gt-blue/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-2.5 py-1 rounded bg-gt-blue/10 text-gt-blue text-[10px] font-bold uppercase border border-gt-blue/20">Yazılım & AI</span>
+                            <span class="text-xs text-gt-gray font-mono">DÜN</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 hover:text-gt-blue transition-colors cursor-pointer">
+                            Gömülü Sistemlerde Real-Time AI Algoritmalarının Kullanımı
+                        </h3>
+                        <p class="text-gt-gray text-xs leading-relaxed">
+                            Düşük güç tüketen kartlarda derin öğrenme modellerinin optimizasyonu ve ROS 2 entegrasyon teknikleri.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-gt-border/60 mt-6 flex justify-between items-center text-xs">
+                        <span class="text-gt-gray"><i class="fa-regular fa-clock"></i> 5 dk okuma</span>
+                        <a href="#" class="text-gt-blue font-bold hover:underline">Analizi Oku &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- News 3 -->
+                <div class="radar-item otonom rounded-2xl bg-gt-card border border-gt-border p-6 hover:border-gt-blue/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-2.5 py-1 rounded bg-gray-800 text-gray-300 text-[10px] font-bold uppercase border border-gray-700">Otonom Sistemler</span>
+                            <span class="text-xs text-gt-gray font-mono">3 GÜN ÖNCE</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 hover:text-gt-blue transition-colors cursor-pointer">
+                            İHA ve İKA Mimarilerinde Sürü Otonomisi Standartları
+                        </h3>
+                        <p class="text-gt-gray text-xs leading-relaxed">
+                            Birden fazla insansız aracın birbiriyle haberleşerek ortak görev icra etmesini sağlayan dağıtık sistemler.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-gt-border/60 mt-6 flex justify-between items-center text-xs">
+                        <span class="text-gt-gray"><i class="fa-regular fa-clock"></i> 4 dk okuma</span>
+                        <a href="#" class="text-gt-blue font-bold hover:underline">Analizi Oku &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 6. EKİBİMİZ (GELİŞTİRİCİ KADROSU) ==================== -->
+    <section id="ekip" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold text-gt-blue uppercase tracking-widest mb-2">Milli Mühendislik Gücü</h2>
+                <p class="text-3xl font-extrabold text-white">Geliştirici Kadromuz</p>
+                <p class="text-gt-gray text-sm mt-2">Gök Turan projelerine emek veren öğrenciler ve genç yazılımcılar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+                
+                <!-- Ekip Üyesi 1 (Senin Profilin) -->
+                <div class="rounded-2xl bg-gt-card border border-gt-border p-6 text-center hover:border-gt-blue/50 transition-all group">
+                    <div class="w-24 h-24 rounded-2xl bg-gt-dark border-2 border-gt-blue mx-auto mb-4 overflow-hidden p-1 flex items-center justify-center relative">
+                        <div class="w-full h-full rounded-xl bg-gradient-to-tr from-gt-blue/20 to-gt-red/20 flex items-center justify-center text-3xl text-white font-black">
+                            ŞK
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Şeyma Karasakal</h3>
+                    <p class="text-xs text-gt-blue font-semibold mt-1">Gömülü Sistemler & Yazılım Geliştirici</p>
+                    <p class="text-gt-gray text-xs mt-3 leading-relaxed">
+                        MESA otonom sistemler yazılım mimarisi ve gömülü kod geliştirme süreçlerinden sorumlu.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-1.5 my-4">
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">Python</span>
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">C#</span>
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">SQL</span>
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">CAD</span>
+                    </div>
+
+                    <div class="flex justify-center space-x-3 pt-2 border-t border-gt-border/60 text-gt-gray">
+                        <a href="https://github.com" target="_blank" class="hover:text-gt-blue text-sm"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="hover:text-gt-blue text-sm"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="mailto:contact@gokturan.com" class="hover:text-gt-blue text-sm"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Ekip Üyesi 2 (Örnek Ekip Üyesi) -->
+                <div class="rounded-2xl bg-gt-card border border-gt-border p-6 text-center hover:border-gt-red/50 transition-all group">
+                    <div class="w-24 h-24 rounded-2xl bg-gt-dark border-2 border-gt-red mx-auto mb-4 overflow-hidden p-1 flex items-center justify-center relative">
+                        <div class="w-full h-full rounded-xl bg-gradient-to-tr from-gt-red/20 to-gt-blue/20 flex items-center justify-center text-3xl text-white font-black">
+                            GT
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Gök Turan Takımı</h3>
+                    <p class="text-xs text-gt-red font-semibold mt-1">Donanım & Mekanik Tasarım</p>
+                    <p class="text-gt-gray text-xs mt-3 leading-relaxed">
+                        İHA/İKA mekanik gövde simülasyonları ve 3D prototip üretim koordinasyonu.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-1.5 my-4">
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">ROS 2</span>
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">C++</span>
+                        <span class="px-2 py-0.5 rounded bg-gt-dark text-[10px] text-gray-300 font-mono">SolidWorks</span>
+                    </div>
+
+                    <div class="flex justify-center space-x-3 pt-2 border-t border-gt-border/60 text-gt-gray">
+                        <a href="https://github.com" target="_blank" class="hover:text-gt-red text-sm"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="hover:text-gt-red text-sm"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 7. İLETİŞİM & BÜLTEN ABONELİĞİ ==================== -->
+    <section id="iletisim" class="py-16 bg-gt-card border-t border-gt-border">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fa-solid fa-paper-plane text-3xl text-gt-blue mb-4"></i>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Gök Turan Bültenine Katılın</h2>
+            <p class="text-gt-gray text-sm mt-2 max-w-lg mx-auto">
+                Savunma teknolojileri, yazılım güncellemeleri ve proje duyurularımızdan anında haberdar olun.
+            </p>
+
+            <form id="newsletterForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSubscribe(event)">
+                <input type="email" required placeholder="E-posta adresinizi giriniz..." class="flex-1 bg-gt-dark border border-gt-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gt-blue transition-colors">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-gt-red hover:bg-gt-red-hover text-white text-sm font-bold shadow-lg shadow-gt-red/20 transition-all">
+                    Abone Ol
+                </button>
+            </form>
+            <div id="toastMessage" class="hidden mt-4 p-3 rounded-lg bg-gt-blue/20 text-gt-blue border border-gt-blue/40 text-xs font-semibold">
+                ✓ Bülten kaydınız başarıyla alındı!
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 8. FOOTER (ALT BİLGİ) ==================== -->
+    <footer class="py-10 bg-gt-dark border-t border-gt-border text-xs text-gt-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 flex items-center justify-center text-white">
+                        <svg viewBox="0 0 779 923" class="w-full h-full" role="img" aria-label="Gök Turan kurt logosu"><use href="#gok-turan-wolf"/></svg>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold tracking-wider">GÖK TURAN</span>
+                        <span class="block text-[10px]">Milli Savunma & Yazılım Girişimi</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#kurumsal" class="hover:text-white">Hakkımızda</a>
+                    <a href="#projeler" class="hover:text-white">MESA Projesi</a>
+                    <a href="#radar" class="hover:text-white">Radar Akışı</a>
+                    <a href="https://github.com" target="_blank" class="hover:text-white">GitHub Deposu</a>
+                </div>
+
+                <p>&copy; 2026 Gök Turan. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================== MODAL 1: PORTAL GİRİŞİ / KAYIT ==================== -->
+    <div id="loginModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-gt-card border border-gt-border rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative">
+            
+            <!-- Close Button -->
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 right-4 text-gt-gray hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-6 text-center border-b border-gt-border bg-gt-dark/50">
+                <div class="w-14 h-14 mx-auto flex items-center justify-center text-white mb-2">
+                    <svg viewBox="0 0 779 923" class="w-full h-full" role="img" aria-label="Gök Turan kurt logosu"><use href="#gok-turan-wolf"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white">Gök Turan Portal</h3>
+                <p class="text-xs text-gt-gray">Geliştirici ve Öğrenci Erişim Paneli</p>
+                
+                <!-- Tabs -->
+                <div class="flex border border-gt-border rounded-lg mt-4 p-1 bg-gt-dark">
+                    <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-1.5 text-xs font-bold rounded bg-gt-red text-white">Giriş Yap</button>
+                    <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-1.5 text-xs font-bold rounded text-gt-gray hover:text-white">Kayıt Ol</button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="event.preventDefault(); alert('Giriş simülasyonu başarılı.'); toggleModal('loginModal');">
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="block text-xs text-gt-gray mb-1">E-Posta veya Kullanıcı Adı</label>
+                            <input type="text" required class="w-full bg-gt-dark border border-gt-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gt-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gt-gray mb-1">Şifre</label>
+                            <input type="password" required class="w-full bg-gt-dark border border-gt-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gt-blue">
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] text-gt-gray">
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded bg-gt-dark border-gt-border"> Beni Hatırla</label>
+                            <a href="#" class="text-gt-blue hover:underline">Şifremi Unuttum</a>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-lg bg-gt-red hover:bg-gt-red-hover text-white text-xs font-bold transition-all">
+                            Sisteme Giriş Yap
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Register Form (Hidden initially) -->
+                <form id="registerForm" class="hidden" onsubmit="event.preventDefault(); alert('Kayıt başvurunuz alındı. Ekip onayından sonra bilgilendirileceksiniz.'); toggleModal('loginModal');">
+                    <div class="space-y-3 text-left">
+                        <div>
+                            <label class="block text-xs text-gt-gray mb-1">Ad Soyad</label>
+                            <input type="text" required class="w-full bg-gt-dark border border-gt-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gt-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gt-gray mb-1">E-Posta Adresi</label>
+                            <input type="email" required class="w-full bg-gt-dark border border-gt-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gt-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gt-gray mb-1">Uzmanlık / İlgi Alanı</label>
+                            <select class="w-full bg-gt-dark border border-gt-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-gt-blue">
+                                <option>Gömülü Yazılım (C/C++)</option>
+                                <option>Otonom Sistemler & ROS</option>
+                                <option>Yapay Zekâ & Görüntü İşleme</option>
+                                <option>Mekanik & CAD Tasarım</option>
+                                <option>Diğer / Öğrenci</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-lg bg-gt-blue hover:bg-gt-blue-hover text-black text-xs font-bold transition-all">
+                            Geliştirici Olarak Katıl
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== MODAL 2: MESA PROJE DETAYLARI ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-gt-card border border-gt-border rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col">
+            
+            <div class="p-5 border-b border-gt-border flex justify-between items-center bg-gt-dark">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-gt-blue"></i> MESA Proje Telemetri & Teknik Şartname
+                    </h3>
+                    <p class="text-xs text-gt-gray font-mono">Sistem Mimarisi Veri Sayfası</p>
+                </div>
+                <button onclick="toggleModal('projectModal')" class="text-gt-gray hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 overflow-y-auto text-xs text-gt-gray">
+                <div class="p-4 rounded-xl bg-gt-dark border border-gt-border">
+                    <h4 class="font-bold text-white mb-2 text-sm">1. Yazılım Katmanı</h4>
+                    <p class="leading-relaxed">
+                        MESA, Linux tabanlı Real-Time İşletim Sistemi (RTOS) üzerinde ROS 2 (Robot Operating System) haberleşme mimarisini kullanır. Sensör füzyonu için Extended Kalman Filter (EKF) kullanılarak konum doğruluk oranı artırılmıştır.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-gt-dark border border-gt-border">
+                    <h4 class="font-bold text-white mb-2 text-sm">2. Otonom Saha Testleri</h4>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Karada engel tanıma ve rota oluşturma: Başarılı (%98)</li>
+                        <li>Dikey kalkış ve hava moduna geçiş süresi: 4.2 Saniye</li>
+                        <li>Görüntü işleme tabanlı hedef takibi (YOLOv8 Nano)</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-gt-dark border border-gt-border">
+                    <h4 class="font-bold text-white mb-2 text-sm">3. Gelecek Planı (Kuluçka Hedefi)</h4>
+                    <p class="leading-relaxed">
+                        Projenin 2. fazında haberleşme modülüne yerli kripto çipi eklenmesi ve Kayseri Teknopark Kuluçka Merkezi bünyesinde şirketleşme süreçlerine hazırlanılması hedeflenmektedir.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-gt-border bg-gt-dark text-right">
+                <button onclick="toggleModal('projectModal')" class="px-4 py-2 rounded-lg bg-gt-border text-white text-xs font-bold hover:bg-gt-gray/20">
+                    Kapat
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT MANTIĞI ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Modal Toggle Function
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Auth Tabs Switcher
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLoginBtn = document.getElementById('tabLoginBtn');
+            const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLoginBtn.className = "flex-1 py-1.5 text-xs font-bold rounded bg-gt-red text-white";
+                tabRegisterBtn.className = "flex-1 py-1.5 text-xs font-bold rounded text-gt-gray hover:text-white";
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabRegisterBtn.className = "flex-1 py-1.5 text-xs font-bold rounded bg-gt-blue text-black";
+                tabLoginBtn.className = "flex-1 py-1.5 text-xs font-bold rounded text-gt-gray hover:text-white";
+            }
+        }
+
+        // Radar News Filtering
+        function filterRadar(category) {
+            const items = document.querySelectorAll('.radar-item');
+            const btns = document.querySelectorAll('.radar-btn');
+
+            btns.forEach(btn => {
+                btn.className = "radar-btn px-4 py-2 rounded-lg bg-gt-card border border-gt-border text-gt-gray hover:text-white font-bold text-xs transition-all";
+            });
+            event.target.className = "radar-btn active px-4 py-2 rounded-lg bg-gt-blue text-black font-bold text-xs transition-all";
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Newsletter Handler
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toastMessage');
+            toast.classList.remove('hidden');
+            document.getElementById('newsletterForm').reset();
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
